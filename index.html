@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>雞兔同籠計算器</title>
+<style>
+body{
+    font-family: Arial;
+    text-align: center;
+    background: #f4f6f8;
+}
+.container{
+    background: white;
+    width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+input{
+    width: 80%;
+    padding: 8px;
+    margin: 10px 0;
+}
+button{
+    padding: 8px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    background: #4CAF50;
+    color: white;
+    cursor: pointer;
+}
+button:hover{
+    background: #45a049;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>🐔🐰 雞兔同籠計算器</h2>
+
+<input type="text" id="animals" placeholder="請輸入動物總數">
+<br>
+<input type="text" id="legs" placeholder="請輸入腳的總數">
+<br>
+
+<button onclick="calculate()">執行</button>
+<button onclick="resetForm()">重新開始</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+function calculate(){
+
+    let animals = parseInt(document.getElementById("animals").value);
+    let legs = parseInt(document.getElementById("legs").value);
+
+    if(isNaN(animals) || isNaN(legs)){
+        alert("請輸入數字！");
+        return;
+    }
+
+    let rabbits = (legs - 2*animals) / 2;
+    let chickens = animals - rabbits;
+
+    if(rabbits >= 0 && chickens >= 0 &&
+       Number.isInteger(rabbits) &&
+       Number.isInteger(chickens)){
+       
+       document.getElementById("result").innerHTML =
+       "雞有 " + chickens + " 隻<br>兔子有 " + rabbits + " 隻";
+    }
+    else{
+        alert("輸入數字無法得到整數解，請重新輸入！");
+    }
+}
+
+function resetForm(){
+    document.getElementById("animals").value="";
+    document.getElementById("legs").value="";
+    document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>
